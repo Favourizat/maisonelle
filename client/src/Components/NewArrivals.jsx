@@ -1,3 +1,4 @@
+
 "use client"
 
 import { Dot, ArrowUpRight } from "lucide-react"
@@ -60,11 +61,13 @@ const containerVariants = {
 
 export default function NewArrivals() {
     return (
-        <main className="px-6 md:px-8 py-13 md:py-26 bg-pink-50 mt-35">
+        <main className="px-4 sm:px-6 md:px-8 py-12 sm:py-16 md:py-26 bg-pink-50 mt-16 sm:mt-24 md:mt-35">
 
+            {/* Section Heading */}
             <div className="flex flex-col lg:flex-row items-start lg:items-end mx-0 md:mx-4 justify-between gap-5 lg:gap-12">
 
-                <div className="mb-5">
+                <div className="mb-2 sm:mb-5">
+
                     <motion.h3
                         initial={{ opacity: 0, y: 25 }}
                         whileInView={{ opacity: 1, y: 0 }}
@@ -73,19 +76,19 @@ export default function NewArrivals() {
                             duration: 0.6,
                             ease: "easeOut",
                         }}
-                        className="relative w-fit bg-white border border-gray-400 rounded-full shadow-2xl text-black text-2xl font-medium py-2 px-10"
+                        className="relative w-fit bg-white border border-gray-400 rounded-full shadow-2xl text-black text-sm sm:text-lg md:text-2xl font-medium py-2 pl-9 pr-5 sm:pl-11 sm:pr-7 md:px-10"
                     >
                         <Dot
-                            size={35}
+                            size={30}
                             strokeWidth={1.5}
-                            className="absolute left-2 text-orange-600"
+                            className="absolute left-1 sm:left-2 top-1/2 -translate-y-1/2 text-orange-600"
                         />
 
                         New Arrivals
                     </motion.h3>
 
                     <motion.h2
-                        className="text-2xl md:text-5xl font-semibold text-center mt-6"
+                        className="text-2xl sm:text-3xl md:text-5xl font-semibold text-left mt-4 sm:mt-6 leading-tight"
                         initial="hidden"
                         whileInView="visible"
                         viewport={{ once: true, amount: 0.2 }}
@@ -113,21 +116,23 @@ export default function NewArrivals() {
                         delay: 0.2,
                         ease: "easeOut",
                     }}
-                    className="mt-2 md:mt-10 text-2xl md:w-1/2"
+                    className="mt-0 lg:mt-10 text-base sm:text-lg md:text-xl lg:text-2xl w-full lg:w-1/2 leading-relaxed text-gray-700"
                 >
                     Discover beautifully crafted furniture that transforms everyday spaces into elegant, comfortable, and welcoming homes.
                 </motion.h3>
 
             </div>
 
-            <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-6 mt-12">
+            {/* New Arrivals Cards */}
+            <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 mt-8 sm:mt-12">
 
+                {/* Featured New Arrival */}
                 <Link
                     href={`/products/${NewArrivals1[0].slug}`}
-                    className="block"
+                    className="block min-w-0"
                 >
                     <motion.div
-                        className="relative w-full h-[900px] overflow-hidden rounded-3xl"
+                        className="group relative w-full h-[500px] sm:h-[650px] lg:h-[900px] overflow-hidden rounded-2xl sm:rounded-3xl"
                         variants={cardVariants}
                         initial="hidden"
                         whileInView="visible"
@@ -147,53 +152,58 @@ export default function NewArrivals() {
                                 src={NewArrivals1[0].image}
                                 alt={NewArrivals1[0].name}
                                 fill
+                                sizes="(max-width: 767px) 100vw, 50vw"
                                 className="object-cover"
                             />
                         </motion.div>
 
                         <div className="absolute inset-0 bg-black/30 pointer-events-none" />
 
-                        <div className="absolute z-10 bottom-8 sm:bottom-12 lg:bottom-16 left-5 sm:left-8 lg:left-12 right-5 sm:right-8 pointer-events-none">
+                        {/* Featured Card Content */}
+                        <div className="absolute z-10 bottom-6 sm:bottom-10 lg:bottom-16 left-4 sm:left-8 lg:left-12 right-4 sm:right-8 pointer-events-none">
 
-                            <h3 className="relative w-fit bg-white border border-gray-400 rounded-full shadow-2xl text-black text-2xl font-medium py-2 px-10">
+                            <h3 className="relative w-fit max-w-full bg-white border border-gray-400 rounded-full shadow-2xl text-black text-xs sm:text-base md:text-xl font-medium py-2 pl-8 pr-4 sm:pl-10 sm:pr-6 md:px-10">
                                 <Dot
-                                    size={35}
+                                    size={27}
                                     strokeWidth={1.5}
-                                    className="absolute left-2 text-orange-600"
+                                    className="absolute left-1 sm:left-2 top-1/2 -translate-y-1/2 text-orange-600"
                                 />
 
                                 {NewArrivals1[0].sale}
                             </h3>
 
-                            <h2 className="mt-7 text-4xl md:text-5xl text-white font-bold">
+                            <h2 className="mt-4 sm:mt-7 text-2xl sm:text-4xl md:text-5xl text-white font-bold leading-tight">
                                 {NewArrivals1[0].tagline}
                             </h2>
 
-                            <h2 className="mt-7 text-3xl text-white">
+                            <h2 className="mt-3 sm:mt-7 text-base sm:text-2xl md:text-3xl text-white leading-snug">
                                 {NewArrivals1[0].description}
                             </h2>
 
-                            <span className="flex items-start gap-4">
+                            {/* Shop Now */}
+                            <div className="flex items-center mt-5 sm:mt-8 lg:mt-13">
 
-                                <h2 className="text-2xl font-bold md:text-4xl mt-13 px-15 py-3 border border-gray-500 bg-[#6F4E37] text-white rounded-full cursor-pointer transition-all hover:text-black hover:bg-white">
+                                <span className="text-base sm:text-xl md:text-2xl font-bold px-7 sm:px-10 md:px-15 py-2 sm:py-3 border border-gray-500 bg-[#6F4E37] text-white rounded-full cursor-pointer transition-all hover:text-black hover:bg-white">
                                     Shop Now
-                                </h2>
+                                </span>
 
-                                <ArrowUpRight
-                                    size={41}
-                                    strokeWidth={1.8}
-                                    className="text-[#6F4E37] mx-[-60px] text-2xl mt-16 border border-gray-600 bg-white rounded-full transition-all hover:bg-black hover:text-white"
-                                />
+                                <span className="w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center border border-gray-600 bg-white text-[#6F4E37] rounded-full transition-all hover:bg-black hover:text-white">
+                                    <ArrowUpRight
+                                        size={24}
+                                        strokeWidth={1.8}
+                                    />
+                                </span>
 
-                            </span>
+                            </div>
 
                         </div>
 
                     </motion.div>
                 </Link>
 
+                {/* Other New Arrivals */}
                 <motion.div
-                    className="grid grid-cols-1 sm:grid-cols-2 gap-5 md:gap-6"
+                    className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 md:gap-6"
                     variants={containerVariants}
                     initial="hidden"
                     whileInView="visible"
@@ -207,10 +217,10 @@ export default function NewArrivals() {
                         <Link
                             href={`/products/${index.slug}`}
                             key={index.id}
-                            className="block"
+                            className="block min-w-0"
                         >
                             <motion.div
-                                className="relative w-full h-[300px] sm:h-[350px] lg:h-[410px] overflow-hidden rounded-3xl"
+                                className="group relative w-full h-[300px] sm:h-[350px] lg:h-[410px] overflow-hidden rounded-2xl sm:rounded-3xl"
                                 variants={cardVariants}
                                 whileHover={{ y: -10 }}
                             >
@@ -227,19 +237,21 @@ export default function NewArrivals() {
                                         src={index.image}
                                         alt={index.name}
                                         fill
+                                        sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 25vw"
                                         className="object-cover"
                                     />
                                 </motion.div>
 
                                 <div className="absolute inset-0 bg-black/30 pointer-events-none" />
-                                
-                                <div className="absolute z-10 bottom-10 left-5 md:left-15 pointer-events-none">
 
-                                    <h2 className="mt-7 text-3xl md:text-4xl text-white font-bold">
+                                {/* Card Information */}
+                                <div className="absolute z-10 bottom-6 sm:bottom-8 lg:bottom-10 left-4 sm:left-6 md:left-8 lg:left-10 right-4 pointer-events-none">
+
+                                    <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl text-white font-bold leading-tight">
                                         {index.name}
                                     </h2>
 
-                                    <h2 className="text-3xl md:text-2xl text-white font-semibold">
+                                    <h2 className="mt-1 text-lg sm:text-xl md:text-2xl text-white font-semibold">
                                         {index.sale}
                                     </h2>
 

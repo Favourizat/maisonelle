@@ -32,7 +32,6 @@ const containerVariants = {
     },
 };
 
-// Child animation
 const wordVariants = {
     hidden: {
         opacity: 0,
@@ -146,7 +145,6 @@ export default function Navbar() {
 
                     <div className="flex items-center pr-1 sm:pr-4">
                         
-                        {/* SEARCH AREA */}
                         <div className="relative">
 
                             {!isSearchOpen ? (
@@ -187,7 +185,6 @@ export default function Navbar() {
                                 </div>
                             )}
 
-                            {/* SEARCH RESULTS */}
                             {isSearchOpen && search && (
                                 <div className="absolute right-0 top-full z-50 mt-3 w-80 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-xl">
 
@@ -259,7 +256,7 @@ export default function Navbar() {
 
                             )}
                         </Link>
-                        {/* <UserRound size={32} strokeWidth={1.5} className="mx-1 sm:mx-3 w-5 h-5 sm:w-8 sm:h-8 cursor-pointer" /> */}
+             
                         <Link href="/cart"
                             className="relative inline-flex">
                             <ShoppingBag size={32} strokeWidth={1.5} className="mx-1 w-5 h-5 sm:w-8 sm:h-8 cursor-pointer" />
@@ -270,9 +267,6 @@ export default function Navbar() {
                             )}
                         </Link>
                     </div>
-
-                   
-
 
                     <button
                         type="button"
@@ -295,13 +289,10 @@ export default function Navbar() {
                     <Link href={"/"} className="py-4">Home</Link>
                     <Link href={"/about"} className="py-4">About Us</Link>
                     <Link href={"/products"} className="py-4">Shop</Link>
-                    {/* <Link href={"/gallery"} className="py-4">Gallery</Link>
-                    <Link href={"/blog"} className="py-4">Blog</Link> */}
                     <Link href={"/contact"} className="py-4">Contact Us</Link>
                 </div>
 
             </div>
-
 
             {isOpen && (
                 <div className="border-t border-gray-200 bg-white md:hidden">

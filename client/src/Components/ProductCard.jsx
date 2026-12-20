@@ -51,30 +51,36 @@ export default function ProductCard({ product }) {
     return (
         <div className="w-full min-w-0">
 
-            <div className="group relative w-full h-[280px] sm:h-[350px] lg:h-[416px] cursor-pointer">
+            {/* Product Image */}
+            <div className="group relative w-full aspect-[4/5] cursor-pointer">
 
-                <Link href={`/products/${product.slug}`}>
-                    <div className="relative w-full h-104">
-                        <Image
-                            src={product.image}
-                            alt={product.name}
-                            fill
-                            className="object-cover border border-gray-400 rounded-3xl"
-                        />
-                    </div>
+                <Link
+                    href={`/products/${product.slug}`}
+                    className="absolute inset-0"
+                >
+                    <Image
+                        src={product.image}
+                        alt={product.name}
+                        fill
+                        sizes="(max-width: 767px) 50vw, (max-width: 1023px) 33vw, 25vw"
+                        className="object-cover border border-gray-400 rounded-2xl sm:rounded-3xl"
+                    />
                 </Link>
 
+                {/* Discount Badge */}
                 {hasDiscount && (
-                    <div className="absolute top-4 right-4 z-10 bg-[#6F4E37] text-white text-xs sm:text-sm font-semibold px-3 py-2 rounded-full shadow-md">
+                    <div className="absolute top-2 right-2 sm:top-4 sm:right-4 z-10 bg-[#6F4E37] text-white text-[10px] sm:text-sm font-semibold px-2 sm:px-3 py-1.5 sm:py-2 rounded-full shadow-md">
                         -{discount}% OFF
                     </div>
                 )}
 
-                <div className="absolute inset-0 opacity-0 group-hover:opacity-100 translate-y-6 group-hover:translate-y-0 transition-all duration-300 flex items-center justify-center text-white gap-6">
+                {/* Wishlist and Cart Buttons */}
+                <div className="absolute inset-0 z-10 opacity-0 group-hover:opacity-100 translate-y-6 group-hover:translate-y-0 transition-all duration-300 flex items-center justify-center text-white gap-3 sm:gap-6 pointer-events-none group-hover:pointer-events-auto">
 
                     <button
                         type="button"
                         onClick={() => toggleWishlist(product)}
+                        aria-label="Add to wishlist"
                         className="cursor-pointer"
                     >
                         <Heart
@@ -88,6 +94,7 @@ export default function ProductCard({ product }) {
                     <button
                         type="button"
                         onClick={handleAddToCart}
+                        aria-label="Add to cart"
                         className={`w-[55px] h-[55px] flex items-center justify-center border rounded-full transition-all duration-300 cursor-pointer
                             ${added
                                 ? "bg-[#6F4E37] border-[#6F4E37]"
@@ -105,51 +112,59 @@ export default function ProductCard({ product }) {
                 </div>
             </div>
 
-            <Link href={`/products/${product.slug}`}>
-                <div className="mt-7">
+            {/* Product Information */}
+            <Link
+                href={`/products/${product.slug}`}
+                className="block mt-3 sm:mt-7 min-w-0"
+            >
 
-                    <h2 className="text-base sm:text-xl md:text-2xl font-bold">
-                        {product.name}
-                    </h2>
+                {/* Product Name */}
+                <h2 className="text-sm sm:text-xl md:text-2xl font-bold leading-snug break-words">
+                    {product.name}
+                </h2>
 
-                    <div className="mt-3 mb-4 flex gap-1 text-gray-400">
+                {/* Product Rating */}
+                <div className="mt-2 sm:mt-3 mb-3 sm:mb-4 flex items-center gap-1 text-gray-400">
 
+                    <div className="flex items-center gap-0.5">
                         {[1, 2, 3, 4, 5].map((star) => (
                             <Star
                                 key={star}
-                                size={25}
+                                size={16}
+                                className="sm:w-[25px] sm:h-[25px] shrink-0"
                                 fill={star <= 4 ? "#6F4E37" : "none"}
                                 stroke="#6F4E37"
                             />
                         ))}
-
-                        <p className="text-xl text-black">
-                            ({product.Qty})
-                        </p>
-
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-
-                        {hasDiscount ? (
-                            <>
-                                <span className="text-lg sm:text-xl font-bold text-[#6F4E37]">
-                                    {formatPrice(discountedPrice)}
-                                </span>
-
-                                <span className="text-sm sm:text-base text-gray-400 line-through">
-                                    {formatPrice(originalPrice)}
-                                </span>
-                            </>
-                        ) : (
-                            <span className="text-lg sm:text-xl font-bold">
-                                {formatPrice(originalPrice)}
-                            </span>
-                        )}
-
-                    </div>
+                    <p className="text-xs sm:text-xl text-black">
+                        ({product.Qty})
+                    </p>
 
                 </div>
+
+                {/* Product Price */}
+                <div className="flex flex-wrap items-center gap-x-2 sm:gap-x-3 gap-y-1">
+
+                    {hasDiscount ? (
+                        <>
+                            <span className="text-sm sm:text-xl font-bold text-[#6F4E37]">
+                                {formatPrice(discountedPrice)}
+                            </span>
+
+                            <span className="text-xs sm:text-base text-gray-400 line-through">
+                                {formatPrice(originalPrice)}
+                            </span>
+                        </>
+                    ) : (
+                        <span className="text-sm sm:text-xl font-bold">
+                            {formatPrice(originalPrice)}
+                        </span>
+                    )}
+
+                </div>
+
             </Link>
 
         </div>

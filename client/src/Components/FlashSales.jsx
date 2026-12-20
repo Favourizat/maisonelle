@@ -60,7 +60,6 @@ export default function FlashSales() {
                             className="relative w-full h-[380px] z-10 flex justify-start border border-gray-200 rounded-3xl overflow-hidden"
                         >
 
-                            {/* Sale Information */}
                             <div className="relative top-10 left-4 py-4 z-10">
 
                                 <span className="text-xl text-black border border-gray-50 bg-white rounded-3xl px-3 py-2">

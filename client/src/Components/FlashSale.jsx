@@ -33,13 +33,13 @@ export default function FlashSale() {
                                     Save Up to 50%
                                 </span>
 
-                                <h2 className="text-2xl md:text-5xl text-white font-bold mt-4 ml-12">
+                                <h2 className="text-2xl md:text-5xl text-white font-bold ml-12">
                                     Limited Time Flash Sale
                                 </h2>
 
                                 <Link
                                     href="/products/luxury-living-room-sofa"
-                                    className="flex items-center mt-16 ml-12 gap-2 border border-gray-500 bg-white text-[#6F4E37] rounded-full pl-5 pr-2 py-2">
+                                    className="flex items-center mt-12 ml-10 gap-2 border border-gray-500 bg-white text-[#6F4E37] rounded-full pl-3 pr-2 py-2">
 
                                     <h2 className="text-xl md:text-2xl font-semibold">
                                         Shop Now
@@ -79,13 +79,13 @@ export default function FlashSale() {
                                     Extra 30% Off
                                 </span>
 
-                                <h2 className="text-2xl md:text-5xl text-white font-bold mt-4 ml-12">
+                                <h2 className="text-2xl md:text-5xl text-white font-bold ml-12">
                                     Mega Furniture Sale event
                                 </h2>
 
                                 <Link
                                     href="/products/modern-living-room-sofa"
-                                    className="flex items-center mt-16 ml-12 gap-2 border border-gray-500 bg-white text-[#6F4E37] rounded-full pl-5 pr-2 py-2">
+                                    className="flex items-center mt-12 ml-10 gap-2 border border-gray-500 bg-white text-[#6F4E37] rounded-full pl-3 pr-2 py-2">
 
                                     <h2 className="text-xl md:text-2xl font-semibold">
                                         Shop Now
